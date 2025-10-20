@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BARIŞALIM MIIIII AŞKIIIIIIMMM?💖💖</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('attached_assets/image_1760995643725.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+        }
+        .container {
+            background: rgba(45, 45, 45, 0.9);
+            padding: 32px 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        img {
+            width: 220px;
+            height: auto;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            color: #fff;
+            text-align: center;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            position: relative;
+            width: 340px;
+            justify-content: center;
+            align-items: center;
+        }
+        button {
+            padding: 12px 32px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .evet {
+            background: #4caf50;
+            color: #fff;
+            position: static;
+        }
+        .evet:hover {
+            background: #388e3c;
+        }
+        .hayir {
+            background: #f44336;
+            color: #fff;
+            position: static;
+        }
+        .hayir:hover {
+            background: #b71c1c;
+        }
+        #fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        #videoSection {
+            position: relative;
+            z-index: 2;
+        }
+        .loveMessage {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #4caf50;
+            text-align: center;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworks"></canvas>
+    <div class="container">
+        <img src="kedi.jpg" alt="Üzgün Kedi">
+        <div class="question">BARIŞALIM MI AŞKIIIIIMMMM??💖💖</div>
+        <div class="buttons">
+            <button class="evet" id="evetBtn">Evet</button>
+            <button class="hayir" id="hayirBtn">Hayır</button>
+        </div>
+    </div>
+    <div id="videoSection" style="display:none; flex-direction:column; align-items:center; margin-top:32px;">
+        <video id="myVideo" width="360" height="215" controls style="border-radius:12px;">
+            <source src="kediy.mp4" type="video/mp4">
+        </video>
+        <div class="loveMessage">Teşekkür ederim aşkımmm 💖💖 Seni çok seviyorummmmmm! 💖💖</div>
+    </div>
+    <script>
+    const hayirBtn = document.getElementById('hayirBtn');
+    const buttonsDiv = document.querySelector('.buttons');
+    const evetBtn = document.getElementById('evetBtn');
+    const container = document.querySelector('.container');
+    const videoSection = document.getElementById('videoSection');
+    const video = document.getElementById('myVideo');
+    
+    let hayirClickCount = 0;
+
+    hayirBtn.addEventListener('click', function() {
+        hayirClickCount++;
+        
+        if (hayirClickCount === 1) {
+            evetBtn.style.fontSize = '1.5rem';
+            evetBtn.style.padding = '16px 40px';
+        } else if (hayirClickCount === 2) {
+            evetBtn.style.fontSize = '2rem';
+            evetBtn.style.padding = '24px 60px';
+        } else if (hayirClickCount === 3) {
+            evetBtn.style.fontSize = '3rem';
+            evetBtn.style.padding = '32px 80px';
+        } else if (hayirClickCount >= 4) {
+            evetBtn.style.position = 'fixed';
+            evetBtn.style.top = '0';
+            evetBtn.style.left = '0';
+            evetBtn.style.width = '100vw';
+            evetBtn.style.height = '100vh';
+            evetBtn.style.fontSize = '5rem';
+            evetBtn.style.zIndex = '1000';
+            evetBtn.style.borderRadius = '0';
+            hayirBtn.style.display = 'none';
+        }
+    });
+    
+    evetBtn.addEventListener('click', function() {
+        container.style.display = 'none';
+        videoSection.style.display = 'flex';
+        video.play();
+        
+        // Havai fişekleri başlat
+        isFireworkActive = true;
+        animate();
+        
+        // 10 saniye sonra havai fişekleri durdur
+        setTimeout(() => {
+            isFireworkActive = false;
+            cancelAnimationFrame(animationId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }, 10000);
+    });
+
+    // Havai fişek animasyonu
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    class Particle {
+        constructor(x, y, color) {
+            this.x = x;
+            this.y = y;
+            this.color = color;
+            this.velocity = {
+                x: (Math.random() - 0.5) * 8,
+                y: (Math.random() - 0.5) * 8
+            };
+            this.alpha = 1;
+            this.friction = 0.99;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 2, 0, Math.PI * 2, false);
+            ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+            ctx.fill();
+        }
+
+        update() {
+            this.velocity.x *= this.friction;
+            this.velocity.y *= this.friction;
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+            this.alpha -= 0.01;
+        }
+    }
+
+    function createFirework(x, y) {
+        const colors = [
+            '255, 0, 0',
+            '0, 255, 0',
+            '0, 0, 255',
+            '255, 255, 0',
+            '255, 192, 203'
+        ];
+        const particles = [];
+        const particleCount = 50;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        for(let i = 0; i < particleCount; i++) {
+            particles.push(new Particle(x, y, color));
+        }
+        return particles;
+    }
+
+    let fireworks = [];
+    let animationId;
+    let isFireworkActive = false;
+
+    function animate() {
+        if(!isFireworkActive) return;
+        
+        animationId = requestAnimationFrame(animate);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if(Math.random() < 0.05) {
+            const x = Math.random() * canvas.width;
+            const y = canvas.height;
+            fireworks = fireworks.concat(createFirework(x, y));
+        }
+
+        fireworks = fireworks.filter(particle => {
+            particle.update();
+            particle.draw();
+            return particle.alpha > 0;
+        });
+    }
+
+    // Pencere boyutu değiştiğinde canvas'ı güncelle
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+    </script>
+</body>
+</html>
